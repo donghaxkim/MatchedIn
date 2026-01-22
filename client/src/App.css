@@ -1,0 +1,528 @@
+@import "tailwindcss";
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Neon glow animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse-glow-delayed {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse-glow-slow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes neon-border {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px rgba(236, 72, 153, 0.6),
+      0 0 40px rgba(236, 72, 153, 0.4),
+      0 0 60px rgba(236, 72, 153, 0.2),
+      inset 0 0 20px rgba(236, 72, 153, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px rgba(236, 72, 153, 0.8),
+      0 0 60px rgba(236, 72, 153, 0.6),
+      0 0 90px rgba(236, 72, 153, 0.4),
+      inset 0 0 30px rgba(236, 72, 153, 0.2);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-pulse-glow-delayed {
+  animation: pulse-glow-delayed 2.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.animate-pulse-glow-slow {
+  animation: pulse-glow-slow 3s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-neon-border {
+  animation: neon-border 3s ease-in-out infinite;
+}
+
+/* Shimmer animations for profile card */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes shimmer-delayed {
+  0% { transform: translateX(-100%) translateY(-100%); }
+  100% { transform: translateX(100%) translateY(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2.5s infinite;
+}
+
+.animate-shimmer-delayed {
+  animation: shimmer-delayed 3s infinite 0.5s;
+}
+
+/* Spin animations for avatar rings */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 6s linear infinite;
+}
+
+/* 3D card utilities */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Pulse slow animation */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* Pulse scale animations */
+@keyframes pulse-scale {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse-scale-delayed {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.animate-pulse-scale {
+  animation: pulse-scale 2s ease-in-out infinite;
+}
+
+.animate-pulse-scale-delayed {
+  animation: pulse-scale-delayed 2.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+/* Bounce slow animation */
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s ease-in-out infinite;
+}
+
+/* Sparkle animation */
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) translateY(-20px);
+  }
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* Rotating border animation */
+@keyframes rotate-border {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rotate-border {
+  animation: rotate-border 3s linear infinite;
+}
+
+/* Particle cycle animation - fade in, stay visible, fade out completely, repeat */
+@keyframes particle-cycle {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+.animate-particle-cycle {
+  animation: particle-cycle 3s ease-in-out infinite;
+}
+
+/* Gentle pulse for ambient glow */
+@keyframes gentle-pulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 4s ease-in-out infinite;
+}
+
+/* Inner glow pulse */
+@keyframes pulse-glow-inner {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow-inner {
+  animation: pulse-glow-inner 2s ease-in-out infinite;
+}
+
+/* Gradient shift animation for holographic effect */
+@keyframes gradient-shift {
+  0%, 100% { 
+    background-position: 0% 50%; 
+  }
+  50% { 
+    background-position: 100% 50%; 
+  }
+}
+
+.animate-gradient {
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Shine animation for back of card */
+@keyframes shine {
+  0% {
+    transform: translateX(-150%) translateY(-150%) rotate(45deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(150%) translateY(150%) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.animate-shine {
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  width: 200%;
+  height: 200%;
+  animation: shine 2s ease-in-out infinite;
+}
+
+/* Metallic gold glow animation for prestigious border */
+@keyframes gold-glow {
+  0%, 100% {
+    opacity: 0.9;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.4), 0 0 60px rgba(184, 134, 11, 0.2);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 60px rgba(212, 175, 55, 0.6), 0 0 90px rgba(218, 165, 32, 0.4);
+  }
+}
+
+.animate-gold-glow {
+  animation: gold-glow 2s ease-in-out infinite;
+}
+
+/* Metallic shine animation */
+@keyframes metallic-shine {
+  0%, 100% {
+    background: linear-gradient(135deg, #A57B00 0%, #c99a1a 20%, #d4af37 40%, #c99a1a 60%, #A57B00 100%);
+  }
+  50% {
+    background: linear-gradient(135deg, #A57B00 0%, #d4af37 25%, #f4d03f 50%, #d4af37 75%, #A57B00 100%);
+  }
+}
+
+.animate-metallic-shine {
+  animation: metallic-shine 3s ease-in-out infinite;
+}
+
+/* Slide in animation for survey questions */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.5s ease-out;
+}
+
+/* Pack opening animations */
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotateY(0deg) translateY(50px);
+  }
+  50% {
+    transform: scale(1.1) rotateY(90deg) translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(180deg) translateY(0);
+  }
+}
+
+.card-reveal-0 {
+  animation: cardReveal 0.6s ease-out;
+}
+
+.card-reveal-1 {
+  animation: cardReveal 0.6s ease-out;
+}
+
+.card-reveal-2 {
+  animation: cardReveal 0.6s ease-out;
+}
+
+.card-reveal-3 {
+  animation: cardReveal 0.6s ease-out;
+}
+
+.card-reveal-4 {
+  animation: cardReveal 0.6s ease-out;
+}
+
+/* Rotate Y utility for 3D card flip */
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Smooth swipe animations */
+@keyframes swipeOutRight {
+  from {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(150vw) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeOutLeft {
+  from {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-150vw) rotate(-25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes returnToCenter {
+  from {
+    transform: translateX(var(--start-x, 0)) rotate(var(--start-rot, 0deg));
+  }
+  to {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+.swipe-out-right {
+  animation: swipeOutRight 0.3s ease-out forwards;
+}
+
+.swipe-out-left {
+  animation: swipeOutLeft 0.3s ease-out forwards;
+}
+
+.return-center {
+  animation: returnToCenter 0.3s ease-out forwards;
+}
+
+/* Custom dropdown scrollbar styling */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) rgba(255, 255, 255, 0.1);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Ensure dropdown containers don't clip content */
+.dropdown-wrapper {
+  overflow: visible !important;
+  position: relative !important;
+}
+
+.dropdown-wrapper > div {
+  overflow: visible !important;
+}
+
+/* Pack opening animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
